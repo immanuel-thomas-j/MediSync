@@ -1,0 +1,26 @@
+# MediSync — Synchronized Clinical Supply Cloud
+
+> Built for **GEMINI GRIND — CHENNAI 2.0** (Organized by TrishulX) · Author: **Immanuel Thomas J** (https://www.linkedin.com/in/immanuel-thomas-j/)
+
+MediSync is a full-stack clinical supply-chain intelligence platform that predicts essential medicine stockouts, prevents cascading disruptions across hospital networks, rescues near-expiry batches via contextual FEFO, and executes atomic inter-facility transfers.
+
+## Live Deployments & Links
+- **Live App (Cloudflare Workers + Static Assets + Workers AI):** https://medisync.immanuel-thomas-j.workers.dev
+- **Backend API (FastAPI on Render):** https://medisync-api-4smr.onrender.com
+- **API Health Check:** https://medisync-api-4smr.onrender.com/api/v1/health
+- **Edge AI Health Check:** https://medisync.immanuel-thomas-j.workers.dev/api/edge/health
+- **Source Repository:** https://github.com/immanuel-thomas-j/MediSync
+
+## Cloudflare Workers + Workers AI Integration
+- **Unified Edge Deployment (`wrangler.jsonc`, `worker/index.ts`):** Hosts the React SPA via `env.ASSETS` (`not_found_handling: "single-page-application"`) alongside serverless edge API routes (`run_worker_first: ["/api/edge/*"]`) with Workers observability logs and traces enabled.
+- **Workers AI (`env.AI`):**
+  - `POST /api/edge/assistant` — Serverless `@cf/meta/llama-3.1-8b-instruct` grounded clinical briefing in 13 Indian languages.
+  - `POST /api/edge/triage` — Serverless urgency & CSV header classification at the edge.
+  - `GET /api/edge/health` — Zero-cold-start edge runtime & AI binding probe.
+
+## Gemini AI & Predictive Engines
+- **Gemini 3.5 Flash Lite (`backend/app/engines/assistant.py`):** Powers the grounded multilingual Decision Briefing Assistant via Google's OpenAI-compatible endpoint (`LLM_MODEL=gemini-3.5-flash-lite`).
+- **Predictive Forecasting (`forecasting.py`):** Blended Simple Exponential Smoothing (`alpha = 0.30`) + 14-day Moving Average, statistical safety stock, and dynamic reorder points.
+- **Network Intelligence (`network_intelligence.py`):** Prevents cascading donor shortages and compares Scenario A (Do Nothing) vs. Scenario B (Redistribute) vs. Scenario C (Procure Only).
+- **Database Integrity (`supabase/migrations/`):** PostgreSQL with Row-Level Security (RLS) and `SELECT ... FOR UPDATE` atomic PL/pgSQL RPCs.
+- **Resilience:** Built-in Render cold-start detection (`ServiceStatusState.tsx`) with instant mock-up data fallback (`demoFallback.ts`) and automatic Workers AI edge assistant routing.

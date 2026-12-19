@@ -5,18 +5,45 @@
 # MediSync
 ### Synchronized Clinical Supply Cloud · Built for GEMINI GRIND — CHENNAI 2.0 (Organized by TrishulX)
 
+[![Cloudflare Workers](https://img.shields.io/badge/Edge-Cloudflare%20Workers%20+%20AI-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://medisync.immanuel-thomas-j.workers.dev)
+[![Gemini](https://img.shields.io/badge/AI-Gemini%203.5%20Flash%20Lite-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev)
 [![React](https://img.shields.io/badge/Frontend-React%2018%20+%20TypeScript-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20(Python%203.12)-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![Supabase](https://img.shields.io/badge/Database-Supabase%20PostgreSQL%20+%20RLS-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Vite](https://img.shields.io/badge/Build%20Tool-Vite%205-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind%20CSS%20v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Leaflet](https://img.shields.io/badge/Maps-Leaflet.js-199900?style=flat-square&logo=leaflet&logoColor=white)](https://leafletjs.com)
 [![Tests](https://img.shields.io/badge/Tests-Pytest%20+%20Vitest-2878B5?style=flat-square)](#testing)
 
 **Synchronized Clinical Supply. Zero Blind Spots.**  
-Network Intelligence Engine · Cascading Shortage Prevention · Counterfactual Decision Comparison · FEFO Expiry · Cold-Chain Telemetry · GS1 Barcode Receiving
+Cloudflare Workers AI · Gemini 3.5 · Network Intelligence Engine · Cascading Shortage Prevention · Counterfactual Decision Comparison · FEFO Expiry · Cold-Chain Telemetry
+
+[Live App](https://medisync.immanuel-thomas-j.workers.dev) · [Backend Health](https://medisync-api-4smr.onrender.com/api/v1/health) · [Edge AI Health](https://medisync.immanuel-thomas-j.workers.dev/api/edge/health) · [llms.txt](https://medisync.immanuel-thomas-j.workers.dev/llms.txt) · [LinkedIn (Immanuel Thomas J)](https://www.linkedin.com/in/immanuel-thomas-j/)
 
 </div>
+
+---
+
+## Live Access & QR Codes
+
+| Live Cloudflare App | GitHub Repository |
+|---|---|
+| <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://medisync.immanuel-thomas-j.workers.dev" alt="MediSync Live App QR" width="140" /> | <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://github.com/immanuel-thomas-j/MediSync" alt="MediSync GitHub Repo QR" width="140" /> |
+| **[medisync.immanuel-thomas-j.workers.dev](https://medisync.immanuel-thomas-j.workers.dev)** | **[github.com/immanuel-thomas-j/MediSync](https://github.com/immanuel-thomas-j/MediSync)** |
+
+- **Author:** [Immanuel Thomas J](https://www.linkedin.com/in/immanuel-thomas-j/)
+- **AI Agent Discovery:** [`/llms.txt`](https://medisync.immanuel-thomas-j.workers.dev/llms.txt) · [`/robots.txt`](https://medisync.immanuel-thomas-j.workers.dev/robots.txt) · [`/sitemap.xml`](https://medisync.immanuel-thomas-j.workers.dev/sitemap.xml)
+
+---
+
+## Cloudflare Workers + Workers AI & Gemini Architecture
+
+- **Unified Edge Hosting ([`wrangler.jsonc`](wrangler.jsonc), [`worker/index.ts`](worker/index.ts)):** Serves the React SPA via **Workers Static Assets** (`not_found_handling: "single-page-application"`) alongside edge API routes (`run_worker_first: ["/api/edge/*"]`) with Workers observability logs and traces enabled.
+- **Serverless Workers AI (`env.AI`):**
+  - `POST /api/edge/assistant` — Runs `@cf/meta/llama-3.1-8b-instruct` at the edge for 13-language clinical briefings, automatically engaged during Render cold starts or mock-up mode.
+  - `POST /api/edge/triage` — Edge urgency & CSV header classifier.
+  - `GET /api/edge/health` — Zero-cold-start edge runtime & AI binding check.
+- **Gemini 3.5 Flash Lite ([`backend/app/engines/assistant.py`](backend/app/engines/assistant.py)):** Grounded decision assistant on the FastAPI backend (`https://medisync-api-4smr.onrender.com`) using `gemini-3.5-flash-lite` over Google's OpenAI-compatible API.
+- **Cold-Start Resilience:** Detects Render free-tier cold starts calmly and provides an instant **Mock-Up Data** mode so judges can explore every module without waiting.
 
 ---
 
