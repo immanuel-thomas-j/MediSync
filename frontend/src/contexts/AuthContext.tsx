@@ -47,16 +47,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
 
-    const safetyTimer = window.setTimeout(finishLoading, 4000);
+    const safetyTimer = window.setTimeout(finishLoading, 2500);
 
     supabase.auth
       .getSession()
       .then(({ data }) => {
         setSession(data.session);
+        finishLoading();
         if (data.session?.user) {
-          fetchProfile(data.session.user.id).finally(finishLoading);
-        } else {
-          finishLoading();
+          fetchProfile(data.session.user.id).catch(() => null);
         }
       })
       .catch(() => {

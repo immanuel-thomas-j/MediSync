@@ -5,6 +5,10 @@ import {
   ArrowLeftRight,
   Barcode,
   Clock,
+  Cloud,
+  ExternalLink,
+  GitBranch,
+  Linkedin,
   Sliders,
   ThermometerSnowflake,
 } from "lucide-react";
@@ -171,9 +175,19 @@ export const LoginPage: React.FC = () => {
         <section className="bg-white border-b border-[#E2E8F0] px-6 py-10 lg:py-14">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#153B63] text-[11px] font-semibold">
-                <GeminiMark className="w-3 h-3 text-[#2878B5]" />
-                <span>Gemini Grind — Chennai 2.0 · Organized by TrishulX</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#153B63] text-[11px] font-semibold">
+                  <GeminiMark className="w-3 h-3 text-[#2878B5]" />
+                  <span>Gemini Grind — Chennai 2.0 · Organized by TrishulX</span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FA] border border-[#C4DCF0] text-[#153B63] text-[11px] font-semibold">
+                  <Cloud className="w-3 h-3 text-[#2878B5]" />
+                  Cloudflare Workers AI
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FA] border border-[#C4DCF0] text-[#153B63] text-[11px] font-semibold">
+                  <GeminiMark className="w-3 h-3 text-[#2878B5]" />
+                  Gemini 3.5
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-[44px] font-bold tracking-tight text-[#0F172A] leading-[1.1]">
@@ -185,6 +199,29 @@ export const LoginPage: React.FC = () => {
                 early, rescuing near-expiry batches, and routing surplus safely without creating
                 secondary shortages.
               </p>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="https://github.com/immanuel-thomas-j/MediSync"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#153B63] hover:bg-[#0B1F3A] text-white text-xs font-semibold transition-colors"
+                >
+                  <GitBranch className="w-3.5 h-3.5" />
+                  View Repo
+                  <ExternalLink className="w-3 h-3 opacity-80" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/immanuel-thomas-j/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EBF3FA] border border-[#E2E8F0] hover:border-[#C4DCF0] text-[#153B63] text-xs font-semibold transition-colors"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-[#2878B5]" />
+                  Immanuel Thomas J
+                  <ExternalLink className="w-3 h-3 opacity-60" />
+                </a>
+              </div>
 
               {/* Clean Borderless Stat Strip */}
               <div className="pt-2 grid grid-cols-4 gap-4 border-t border-[#E2E8F0]">
@@ -303,11 +340,32 @@ export const LoginPage: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <div className="text-xs font-bold text-[#0F172A]">Hackathon</div>
+            <div className="text-xs font-bold text-[#0F172A]">Hackathon &amp; Links</div>
             <ul className="space-y-1.5 text-xs text-[#64748B]">
-              <li>Gemini Grind — Chennai 2.0</li>
-              <li>Organized by TrishulX</li>
-              <li>React 18 · FastAPI · Supabase</li>
+              <li>Gemini Grind — Chennai 2.0 · TrishulX</li>
+              <li>Cloudflare Workers AI · Gemini 3.5</li>
+              <li>
+                <a
+                  href="https://github.com/immanuel-thomas-j/MediSync"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2878B5] hover:text-[#153B63] font-medium inline-flex items-center gap-1"
+                >
+                  View GitHub Repo
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/immanuel-thomas-j/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2878B5] hover:text-[#153B63] font-medium inline-flex items-center gap-1"
+                >
+                  LinkedIn · Immanuel Thomas J
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </li>
             </ul>
           </div>
         </div>

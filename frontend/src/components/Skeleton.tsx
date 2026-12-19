@@ -3,7 +3,7 @@
 export const BrandedLoader: React.FC<{ label?: string }> = ({
   label = "Loading workspace...",
 }) => (
-  <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+  <div className="fixed inset-0 z-50 overflow-hidden bg-[#F8FAFC] flex items-center justify-center p-6">
     <div className="w-full max-w-[260px] flex flex-col items-center gap-4">
       <div className="flex items-center gap-3">
         <img src="/favicon.svg" alt="MediSync" className="w-9 h-9 rounded-xl shrink-0" />
@@ -13,7 +13,7 @@ export const BrandedLoader: React.FC<{ label?: string }> = ({
         </div>
       </div>
       <div className="w-full h-1 bg-[#E2E8F0] rounded-full overflow-hidden">
-        <div className="h-full w-2/5 bg-[#2878B5] rounded-full animate-pulse" />
+        <div className="h-full w-2/5 bg-[#2878B5] rounded-full animate-ms-slide" />
       </div>
       <span className="text-[11px] font-medium text-[#64748B]">{label}</span>
     </div>

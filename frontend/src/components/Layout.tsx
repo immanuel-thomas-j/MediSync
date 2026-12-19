@@ -539,7 +539,7 @@ export const Layout: React.FC = () => {
       )}
 
       <div className="flex-1 flex flex-col min-w-0 lg:pl-[15.75rem]">
-        <div className="sticky top-0 z-30 bg-[#F5F9FD]/90 backdrop-blur-md px-3 sm:px-5 pt-3 pb-1">
+        <div className="sticky top-0 z-30 bg-transparent backdrop-blur-sm px-3 sm:px-5 pt-3 pb-1">
           <header className="max-w-[1440px] mx-auto rounded-2xl bg-white border border-[#DCE6F0] shadow-[0_4px_16px_rgba(21,59,99,0.05)] px-4 sm:px-5 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
