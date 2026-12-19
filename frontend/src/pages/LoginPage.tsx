@@ -131,10 +131,24 @@ export const LoginPage: React.FC = () => {
             </Link>
 
             <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#64748B]">
-              <a href="#preview" className="hover:text-[#153B63] transition-colors">
+              <a
+                href="#preview"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("preview")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="hover:text-[#153B63] transition-colors"
+              >
                 Live Telemetry
               </a>
-              <a href="#capabilities" className="hover:text-[#153B63] transition-colors">
+              <a
+                href="#capabilities"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="hover:text-[#153B63] transition-colors"
+              >
                 Capabilities
               </a>
             </nav>
