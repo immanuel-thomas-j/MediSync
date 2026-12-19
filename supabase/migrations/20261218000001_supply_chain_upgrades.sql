@@ -1,4 +1,4 @@
--- ZeroOut — Healthcare Supply Chain Upgrades
+﻿-- MediSync — Healthcare Supply Chain Upgrades
 -- Migration 005: RECALLED batch status & optional bin_location
 
 ALTER TABLE public.medicine_batches

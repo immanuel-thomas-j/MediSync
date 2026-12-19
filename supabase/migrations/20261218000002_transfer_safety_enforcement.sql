@@ -1,4 +1,4 @@
--- ZeroOut — P0 Transfer Safety Enforcement
+﻿-- MediSync — P0 Transfer Safety Enforcement
 -- Migration 006: Revalidate donor batch status = 'ACTIVE' inside execute_stock_transfer after FOR UPDATE lock
 
 CREATE OR REPLACE FUNCTION public.execute_stock_transfer(

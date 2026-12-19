@@ -1,5 +1,25 @@
 ﻿import React, { useEffect, useState } from "react";
 
+export const BrandedLoader: React.FC<{ label?: string }> = ({
+  label = "Loading workspace...",
+}) => (
+  <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+    <div className="w-full max-w-[260px] flex flex-col items-center gap-4">
+      <div className="flex items-center gap-3">
+        <img src="/favicon.svg" alt="MediSync" className="w-9 h-9 rounded-xl shrink-0" />
+        <div>
+          <div className="text-base font-bold text-[#0B1F3A] leading-tight">MediSync</div>
+          <div className="text-[11px] font-semibold text-[#2878B5]">Clinical Supply Cloud</div>
+        </div>
+      </div>
+      <div className="w-full h-1 bg-[#E2E8F0] rounded-full overflow-hidden">
+        <div className="h-full w-2/5 bg-[#2878B5] rounded-full animate-pulse" />
+      </div>
+      <span className="text-[11px] font-medium text-[#64748B]">{label}</span>
+    </div>
+  </div>
+);
+
 export const ColdStartLoadingBanner: React.FC<{ label?: string }> = ({
   label = "Loading live facility snapshots & forecasts...",
 }) => {
@@ -18,19 +38,19 @@ export const ColdStartLoadingBanner: React.FC<{ label?: string }> = ({
       aria-live="polite"
       className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border text-xs ${
         isSlow
-          ? "bg-amber-50 border-amber-200 text-amber-900"
+          ? "bg-[#EBF3FA] border-[#2878B5]/40 text-[#153B63]"
           : "bg-[#EBF3FA]/80 border-[#C4DCF0] text-[#153B63]"
       }`}
     >
       <div className="flex items-center gap-2.5">
         <span
           className={`w-2 h-2 rounded-full animate-ping ${
-            isSlow ? "bg-amber-500" : "bg-[#2878B5]"
+            isSlow ? "bg-[#2878B5]" : "bg-[#2878B5]"
           }`}
         />
         <span className="font-semibold">
           {isSlow
-            ? "Cold-starting server or slow network detected — fetching live data (auto-timeout at 15s)..."
+            ? "There is a Render cold start — Render is starting in a few minutes (typically 1–2 min)..."
             : label}
         </span>
       </div>

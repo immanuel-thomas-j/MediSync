@@ -291,7 +291,7 @@ export const FloatingAssistantWidget: React.FC = () => {
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="px-3.5 py-2 bg-[#2878B5] hover:bg-[#066963] text-white text-xs font-semibold rounded-xl inline-flex items-center gap-1 disabled:opacity-60"
+              className="px-3.5 py-2 bg-[#2878B5] hover:bg-[#153B63] text-white text-xs font-semibold rounded-xl inline-flex items-center gap-1 disabled:opacity-60"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{t("assistant.ask", "Ask")}</span>
@@ -311,7 +311,7 @@ export const FloatingAssistantWidget: React.FC = () => {
             : t("assistant.openChat", "Open AI Assistant")
         }
         title={t("assistant.title", "AI Decision Briefing Assistant")}
-        className="group relative w-14 h-14 rounded-full bg-[#2878B5] hover:bg-[#066963] text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 ring-4 ring-white"
+        className="group relative w-14 h-14 rounded-full bg-[#2878B5] hover:bg-[#153B63] text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 ring-4 ring-white"
       >
         {open ? (
           <X className="w-6 h-6" />
@@ -319,7 +319,7 @@ export const FloatingAssistantWidget: React.FC = () => {
           <>
             <MessageSquareText className="w-6 h-6 transition-transform duration-200 group-hover:scale-105" />
             <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#153B63] border-2 border-white flex items-center justify-center">
-              <Sparkles className="w-2 h-2 text-[#4CD4CB]" />
+              <Sparkles className="w-2 h-2 text-[#7CC2F2]" />
             </span>
           </>
         )}

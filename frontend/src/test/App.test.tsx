@@ -15,6 +15,8 @@ import { parseGs1Barcode, validateEan13 } from "../lib/barcode";
 import { formatINR } from "../lib/currency";
 import { INDIAN_LANGUAGES } from "../contexts/AccessibilityContext";
 import { MarkdownAnswer } from "../components/MarkdownAnswer";
+import { ServiceStatusState } from "../components/ServiceStatusState";
+import { isMockDataMode, setMockDataMode } from "../lib/demoFallback";
 
 describe("MediSync Frontend", () => {
   it("renders RiskBadge with accessible label", () => {
@@ -282,5 +284,22 @@ describe("MediSync Frontend", () => {
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByText("Ramanagara Rural PHC")).toBeInTheDocument();
     expect(screen.getByText("Cefixime 200 mg")).toBeInTheDocument();
+  });
+
+  it("renders Render cold-start message and enables mock-up data fallback", () => {
+    setMockDataMode(false);
+    const onRetry = vi.fn();
+    render(
+      <ServiceStatusState
+        message="Render is starting in a few minutes."
+        onRetry={onRetry}
+      />
+    );
+    expect(screen.getByText("There is a Render Cold Start")).toBeInTheDocument();
+    expect(screen.getByText("Render is starting in a few minutes")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Show Mock-Up Data Instead/i }));
+    expect(isMockDataMode()).toBe(true);
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    setMockDataMode(false);
   });
 });

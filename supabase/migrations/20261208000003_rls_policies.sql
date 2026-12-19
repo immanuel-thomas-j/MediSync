@@ -1,4 +1,4 @@
--- ZeroOut — Row Level Security (RLS) Policies & Realtime
+﻿-- MediSync — Row Level Security (RLS) Policies & Realtime
 -- Migration 003: Multi-Facility Access Control
 
 -- Helper functions for RLS

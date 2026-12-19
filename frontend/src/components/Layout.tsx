@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from "react";
+﻿import React, { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Activity,
@@ -29,6 +29,9 @@ import { INDIAN_LANGUAGES, type IndianLanguageCode, useAccessibility } from "../
 import { CustomSelect } from "./CustomSelect";
 import { FloatingAssistantWidget } from "./FloatingAssistantWidget";
 import { supabase } from "../lib/supabase";
+import { clearApiCache } from "../lib/api";
+import { isMockDataMode, setMockDataMode, subscribeMockDataMode } from "../lib/demoFallback";
+import { KpiGridSkeleton, TableSkeleton } from "./Skeleton";
 
 interface NavItem {
   to: string;
@@ -232,6 +235,9 @@ export const Layout: React.FC = () => {
   }, [a11yOpen]);
   const [unreadAlerts, setUnreadAlerts] = useState<number>(0);
   const [signingOut, setSigningOut] = useState(false);
+  const [mockMode, setMockMode] = useState<boolean>(() => isMockDataMode());
+
+  useEffect(() => subscribeMockDataMode(setMockMode), []);
   const {
     settings: a11y,
     currentLanguage,
@@ -495,7 +501,7 @@ export const Layout: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F4F7FB] text-[#153B63] overflow-x-clip">
+    <div className="min-h-screen flex bg-transparent text-[#153B63] overflow-x-clip">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#153B63] focus:text-white focus:rounded-lg focus:text-xs focus:font-semibold"
@@ -531,7 +537,7 @@ export const Layout: React.FC = () => {
       )}
 
       <div className="flex-1 flex flex-col min-w-0 lg:pl-[15.75rem]">
-        <div className="sticky top-0 z-30 bg-[#F4F7FB]/95 backdrop-blur-xs px-3 sm:px-5 pt-3 pb-1">
+        <div className="sticky top-0 z-30 bg-[#F5F9FD]/90 backdrop-blur-md px-3 sm:px-5 pt-3 pb-1">
           <header className="max-w-[1440px] mx-auto rounded-2xl bg-white border border-[#DCE6F0] shadow-[0_4px_16px_rgba(21,59,99,0.05)] px-4 sm:px-5 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -554,30 +560,31 @@ export const Layout: React.FC = () => {
             </div>
           </div>
 
-          <div ref={a11yContainerRef} className="flex items-center gap-2.5 relative">
-            <button
-              type="button"
-              onClick={() => setA11yOpen((prev) => !prev)}
-              aria-expanded={a11yOpen}
-              aria-label={t("header.accessibility", "Language & Accessibility")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[10px] border border-[#DCE6F0] bg-white hover:bg-[#F4F7FB] text-xs font-semibold text-[#153B63] transition-colors"
-            >
-              <Languages className="w-3.5 h-3.5 text-[#2878B5]" />
-              <span className="hidden md:inline">
-                Accessibility · {currentLanguage.nativeName}
-              </span>
-            </button>
+          <div className="flex items-center gap-2.5">
+            <div ref={a11yContainerRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setA11yOpen((prev) => !prev)}
+                aria-expanded={a11yOpen}
+                aria-label={t("header.accessibility", "Language & Accessibility")}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[10px] border border-[#DCE6F0] bg-white hover:bg-[#F4F7FB] text-xs font-semibold text-[#153B63] transition-colors"
+              >
+                <Languages className="w-3.5 h-3.5 text-[#2878B5]" />
+                <span className="hidden md:inline">
+                  Accessibility · {currentLanguage.nativeName}
+                </span>
+              </button>
 
-            <div
-              role="dialog"
-              aria-label={t("a11y.title", "Language & Accessibility")}
-              aria-hidden={!a11yOpen}
-              className={`absolute right-0 top-11 z-50 w-72 bg-white border border-[#DCE6F0] rounded-xl shadow-lg p-4 space-y-3 transition-all duration-200 ease-out origin-top-right ${
-                a11yOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-1.5 pointer-events-none"
-              }`}
-            >
+              <div
+                role="dialog"
+                aria-label={t("a11y.title", "Language & Accessibility")}
+                aria-hidden={!a11yOpen}
+                className={`absolute left-0 top-11 z-50 w-72 bg-white border border-[#DCE6F0] rounded-xl shadow-lg p-4 space-y-3 transition-all duration-200 ease-out origin-top-left ${
+                  a11yOpen
+                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 scale-95 -translate-y-1.5 pointer-events-none"
+                }`}
+              >
                 <div className="flex items-center justify-between border-b border-[#DCE6F0] pb-2">
                   <span className="text-xs font-bold text-[#153B63]">{t("a11y.title", "Language & Accessibility")}</span>
                   <button
@@ -664,6 +671,7 @@ export const Layout: React.FC = () => {
                   {t("a11y.reset", "Reset Defaults")}
                 </button>
               </div>
+            </div>
 
             <Link
               to="/home"
@@ -689,8 +697,41 @@ export const Layout: React.FC = () => {
         </div>
 
         <main id="main-content" tabIndex={-1} className="flex-1 px-3 sm:px-5 pt-3 pb-8 max-w-[1440px] w-full mx-auto focus:outline-none">
+          {mockMode && (
+            <div
+              role="status"
+              className="mb-4 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#EBF3FA] border border-[#C4DCF0] text-xs text-[#153B63]"
+            >
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#2878B5] animate-pulse shrink-0" />
+                <span className="font-semibold">
+                  Render is starting in a few minutes · Showing mock-up preview data
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMockDataMode(false);
+                  clearApiCache();
+                  window.location.reload();
+                }}
+                className="px-3 py-1 rounded-lg bg-[#153B63] text-white text-[11px] font-semibold hover:bg-[#0B1F3A] transition-colors"
+              >
+                Reconnect Live Render
+              </button>
+            </div>
+          )}
           <div key={location.pathname} className="animate-page-enter">
-            <Outlet />
+            <Suspense
+              fallback={
+                <div className="space-y-6">
+                  <KpiGridSkeleton count={4} />
+                  <TableSkeleton rows={5} cols={5} />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
           </div>
         </main>
 

@@ -1,4 +1,4 @@
--- ZeroOut — Core Relational Schema
+﻿-- MediSync — Core Relational Schema
 -- Migration 001: Tables, Constraints, and Indexes
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";

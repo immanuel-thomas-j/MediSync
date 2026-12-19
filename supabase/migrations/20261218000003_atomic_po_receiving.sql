@@ -1,4 +1,4 @@
--- ZeroOut — P1 Atomic Purchase Order Receiving
+﻿-- MediSync — P1 Atomic Purchase Order Receiving
 -- Migration 007: Idempotency table + receive_purchase_order_atomic RPC
 
 CREATE TABLE IF NOT EXISTS public.po_receipt_idempotency (

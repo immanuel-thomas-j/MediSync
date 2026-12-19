@@ -1,4 +1,4 @@
--- ZeroOut — Data Provenance, NLEM 2022 Reference Master & Facility Import Audit
+﻿-- MediSync — Data Provenance, NLEM 2022 Reference Master & Facility Import Audit
 -- Migration 004: Provenance columns, NLEM reference table, and import_jobs table
 
 -- 1. Provenance columns on medicines, medicine_batches, and consumption_records

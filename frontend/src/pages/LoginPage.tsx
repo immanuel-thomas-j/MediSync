@@ -142,29 +142,25 @@ export const LoginPage: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <span
-              title="Live FastAPI backend health status"
+              title="Live Render backend status"
               className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-medium ${
                 apiStatus.state === "online"
                   ? "bg-[#EBF3FA] border-[#C4DCF0] text-[#153B63]"
-                  : apiStatus.state === "checking"
-                    ? "bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]"
-                    : "bg-[#FDF3E3] border-[#F2DFBE] text-[#9E6B1E]"
+                  : "bg-[#F8FAFC] border-[#E2E8F0] text-[#153B63]"
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   apiStatus.state === "online"
                     ? "bg-[#2878B5]"
-                    : apiStatus.state === "checking"
-                      ? "bg-[#94A3B8] animate-pulse"
-                      : "bg-[#D69B43]"
+                    : "bg-[#2878B5] animate-pulse"
                 }`}
               />
               {apiStatus.state === "online"
                 ? `API Online · ${apiStatus.latencyMs ?? 0}ms${apiStatus.dbConnected ? " · DB Ready" : ""}`
                 : apiStatus.state === "checking"
-                  ? "Checking API..."
-                  : "API Standby"}
+                  ? "Waking Render..."
+                  : "Render Cold Start · Starting in 1–2 min"}
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#153B63] text-[11px] font-semibold">
               <GeminiMark className="w-3 h-3 text-[#2878B5]" />

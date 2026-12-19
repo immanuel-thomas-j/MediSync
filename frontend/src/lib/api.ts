@@ -1,8 +1,12 @@
 ﻿import { supabase } from "./supabase";
+import { getMockApiResponse, isMockDataMode } from "./demoFallback";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
 const GET_CACHE_TTL_MS = 15_000;
 const getCache = new Map<string, { ts: number; data: unknown }>();
+
+export const RENDER_COLD_START_MESSAGE =
+  "There is a Render cold start — Render is starting in a few minutes (typically 1–2 minutes). This is not a connectivity issue. You can wait and retry, or view mock-up data now.";
 
 export function clearApiCache(): void {
   getCache.clear();
@@ -25,6 +29,12 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   const method = (options.method ?? "GET").toUpperCase();
 
   if (method === "GET") {
+    if (isMockDataMode()) {
+      const mock = getMockApiResponse<T>(path);
+      if (mock !== null) {
+        return mock;
+      }
+    }
     const cached = getCache.get(path);
     if (cached && Date.now() - cached.ts < GET_CACHE_TTL_MS) {
       return cached.data as T;
@@ -62,15 +72,13 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
         try {
           return await fetchWithTimeout();
         } catch {
-          throw new Error(
-            "Unable to connect to the MediSync intelligence server (timed out after 15s). Please check your backend/Supabase connection and retry."
-          );
+          throw new Error(RENDER_COLD_START_MESSAGE);
         }
       }
       throw new Error(
         err instanceof Error && err.message !== "Failed to fetch"
           ? err.message
-          : "Unable to reach the MediSync intelligence server. Please check your connection and try again."
+          : RENDER_COLD_START_MESSAGE
       );
     }
   };
@@ -89,6 +97,9 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   }
 
   if (!res.ok) {
+    if (res.status === 502 || res.status === 503 || res.status === 504) {
+      throw new Error(RENDER_COLD_START_MESSAGE);
+    }
     let detail = `Request failed (${res.status})`;
     try {
       const body = await res.json();
