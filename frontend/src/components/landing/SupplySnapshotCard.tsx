@@ -12,9 +12,9 @@ import {
 } from "recharts";
 
 const SNAPSHOT_FORECAST_DATA = [
-  { day: "D1", baseline: 210, recovery: 210 },
-  { day: "D3", baseline: 174, recovery: 174 },
-  { day: "D5", baseline: 138, recovery: 138 },
+  { day: "D1", baseline: 210, recovery: null },
+  { day: "D3", baseline: 174, recovery: null },
+  { day: "D5", baseline: 138, recovery: null },
   { day: "D7", baseline: 102, recovery: 102 },
   { day: "D9", baseline: 66, recovery: 198 },
   { day: "D11", baseline: 30, recovery: 164 },
@@ -127,7 +127,7 @@ export const SupplySnapshotCard: React.FC = () => {
               <span className="font-semibold text-[#D69B43]">Safety: 80u · Day 7</span>
             </div>
 
-            <div className="h-52 w-full">
+            <div className="h-[216px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={SNAPSHOT_FORECAST_DATA}
@@ -174,7 +174,7 @@ export const SupplySnapshotCard: React.FC = () => {
               </span>
               <span className="text-[10px] font-medium text-[#64748B]">Click to inspect</span>
             </div>
-            <div className="space-y-2">
+            <div className="grid grid-rows-3 gap-2 flex-1">
               {FACILITY_READINESS.map((fac) => {
                 const active = activeFacilityId === fac.id;
                 return (
@@ -182,7 +182,7 @@ export const SupplySnapshotCard: React.FC = () => {
                     key={fac.id}
                     type="button"
                     onClick={() => setActiveFacilityId(fac.id)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 space-y-1 ${
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 flex flex-col justify-center space-y-1 ${
                       active
                         ? "bg-white border-[#2878B5] ring-1 ring-[#2878B5]/20 shadow-[0_2px_8px_rgba(21,59,99,0.06)]"
                         : "bg-[#F8FAFC] border-[#E2E8F0] hover:bg-white hover:border-[#CBD5E1]"

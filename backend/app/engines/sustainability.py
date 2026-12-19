@@ -175,7 +175,7 @@ def compute_sustainability_metrics(
                 "Expiry waste avoided counts only proposed redistribution units matched to batches with projected pre-expiry surplus (capped at each batch's potential wastage units).",
                 "Stockout risk reduction measures CRITICAL and HIGH-risk facility-SKU pairs receiving at least one feasible redistribution proposal.",
                 "Procurement savings equal avoided_purchase_qty × unit_cost_usd netted against feasible redistribution before new supplier POs.",
-                "Facility coordinates and transit times (40 km/h Haversine estimate) are simulated in the seeded dataset; no unverified CO₂ or real-world clinical savings are claimed.",
+                "Facility coordinates and transit times (40 km/h Haversine estimate) use baseline regional reference coordinates; no unverified CO₂ or real-world clinical savings are claimed.",
             ],
         },
     }

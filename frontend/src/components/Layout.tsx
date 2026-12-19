@@ -358,10 +358,10 @@ export const Layout: React.FC = () => {
     <div className="flex flex-col h-full bg-white/95 backdrop-blur-xs border border-[#DCE6F0] lg:rounded-2xl shadow-[0_8px_28px_rgba(21,59,99,0.07)] overflow-hidden">
       <div className="px-4 py-3.5 border-b border-[#DCE6F0]">
         <Link
-          to="/home"
+          to="/"
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-3 group"
-          title="Go to Homepage"
+          title="Go to Command Centre"
         >
           <img
             src="/favicon.svg"

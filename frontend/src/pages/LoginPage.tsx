@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { SupplySnapshotCard } from "../components/landing/SupplySnapshotCard";
 import { AuthPortalCard } from "../components/landing/AuthPortalCard";
+import { useAuth } from "../contexts/AuthContext";
 
 /** 4-point Gemini star mark */
 const GeminiMark: React.FC<{ className?: string }> = ({ className = "w-3.5 h-3.5" }) => (
@@ -70,14 +71,8 @@ const CAPABILITIES = [
   },
 ];
 
-const ARCHITECTURE_PILLS = [
-  "Row-Locked PL/pgSQL RPCs",
-  "Blended SES (α=0.30) + 14d MA",
-  "Counterfactual A / B / C Engine",
-  "13-Language Grounded AI Briefs",
-];
-
 export const LoginPage: React.FC = () => {
+  const { session } = useAuth();
   const [apiStatus, setApiStatus] = useState<{
     state: "checking" | "online" | "offline";
     latencyMs?: number;
@@ -116,7 +111,11 @@ export const LoginPage: React.FC = () => {
       <header className="bg-white/95 backdrop-blur-xs border-b border-[#E2E8F0] px-6 py-3.5 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-8">
-            <Link to="/" className="flex items-center gap-2.5 group">
+            <Link
+              to={session ? "/home" : "/"}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="flex items-center gap-2.5 group"
+            >
               <img
                 src="/favicon.svg"
                 alt="MediSync"
@@ -133,9 +132,6 @@ export const LoginPage: React.FC = () => {
               </a>
               <a href="#capabilities" className="hover:text-[#153B63] transition-colors">
                 Capabilities
-              </a>
-              <a href="#architecture" className="hover:text-[#153B63] transition-colors">
-                Architecture
               </a>
             </nav>
           </div>
@@ -268,26 +264,6 @@ export const LoginPage: React.FC = () => {
                   </div>
                 );
               })}
-            </div>
-
-            {/* Sleek Architecture Strip */}
-            <div
-              id="architecture"
-              className="scroll-mt-20 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4"
-            >
-              <span className="text-xs font-bold text-[#153B63]">
-                Core Engineering Stack
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                {ARCHITECTURE_PILLS.map((pill) => (
-                  <span
-                    key={pill}
-                    className="px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#334155] text-[11px] font-medium"
-                  >
-                    {pill}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </section>

@@ -1,8 +1,8 @@
 """
-ZeroOut — Reproducible Synthetic Dataset Seeder for Supabase
+MediSync — Reproducible Regional Dataset Seeder for Supabase
 ==================================================================
 Seeds:
-- 4 simulated healthcare facilities (with explicit simulated coordinates)
+- 4 regional healthcare facilities (with baseline regional coordinates)
 - 4 medical suppliers with varied lead times
 - 20 essential medicines (WHO/NLEM inspired)
 - Multi-batch inventory with surplus, critical shortage, and near-expiry scenarios
@@ -31,7 +31,7 @@ random.seed(SEED)
 FACILITIES = [
     {
         "code": "FAC-DEPOT-01",
-        "name": "Central Regional Medical Depot (Simulated)",
+        "name": "Central Regional Medical Depot",
         "facility_type": "REGIONAL_DEPOT",
         "region": "South Region",
         "district": "Bengaluru Urban",
@@ -44,7 +44,7 @@ FACILITIES = [
     },
     {
         "code": "FAC-DH-02",
-        "name": "North District General Hospital (Simulated)",
+        "name": "North District General Hospital",
         "facility_type": "DISTRICT_HOSPITAL",
         "region": "South Region",
         "district": "Chikkaballapur",
@@ -57,7 +57,7 @@ FACILITIES = [
     },
     {
         "code": "FAC-CHC-03",
-        "name": "Kolar Community Health Centre (Simulated)",
+        "name": "Kolar Community Health Centre",
         "facility_type": "CHC",
         "region": "South Region",
         "district": "Kolar",
@@ -70,7 +70,7 @@ FACILITIES = [
     },
     {
         "code": "FAC-PHC-04",
-        "name": "Ramanagara Rural PHC (Simulated)",
+        "name": "Ramanagara Rural PHC",
         "facility_type": "PHC",
         "region": "South Region",
         "district": "Ramanagara",

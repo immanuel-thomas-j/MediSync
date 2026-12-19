@@ -11,7 +11,7 @@
 [![Vite](https://img.shields.io/badge/Build%20Tool-Vite%205-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind%20CSS%20v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Leaflet](https://img.shields.io/badge/Maps-Leaflet.js-199900?style=flat-square&logo=leaflet&logoColor=white)](https://leafletjs.com)
-[![Tests](https://img.shields.io/badge/Tests-51%20Pytest%20+%2011%20Vitest-2878B5?style=flat-square)](#testing)
+[![Tests](https://img.shields.io/badge/Tests-Pytest%20+%20Vitest-2878B5?style=flat-square)](#testing)
 
 **Synchronized Clinical Supply. Zero Blind Spots.**  
 Network Intelligence Engine · Cascading Shortage Prevention · Counterfactual Decision Comparison · FEFO Expiry · Cold-Chain Telemetry · GS1 Barcode Receiving
@@ -55,7 +55,7 @@ Last-mile healthcare facilities frequently run out of essential medicines (antib
 - **Frontend**: React 18, TypeScript, Vite 5 (`React.lazy` code-split), Tailwind CSS v4, React Router v6, Recharts, Leaflet.js, Lucide React
 - **Backend**: Python 3.12, FastAPI, Pydantic, NumPy, Pandas, PyJWT, HTTPX
 - **Database, Auth & Realtime**: Supabase (13 PostgreSQL tables, Supabase Auth, Row Level Security, PL/pgSQL `SELECT ... FOR UPDATE` atomic RPCs, `postgres_changes` Realtime)
-- **Testing**: Pytest (50 tests) + Vitest & React Testing Library (11 tests)
+- **Testing**: Pytest + Vitest & React Testing Library
 
 ---
 
@@ -111,10 +111,10 @@ npm run dev
 ## Testing
 
 ```bash
-# Backend unit & security tests (51 passed)
+# Backend unit & security tests
 cd backend && python -m pytest -v
 
-# Frontend unit tests & production build (11 passed)
+# Frontend unit tests & production build
 cd frontend && npm test && npm run build
 ```
 
@@ -127,5 +127,5 @@ cd frontend && npm test && npm run build
 - [docs/TESTING.md](docs/TESTING.md)
 
 ## Assumptions & Limitations
-- Seeded facility coordinates, batch histories, and 180-day consumption time-series are **simulated** for demonstration.
+- Seeded facility coordinates, batch histories, and 180-day consumption time-series use **baseline regional reference profiles** for demonstration.
 - Road transit times are estimated from Haversine great-circle distance when an external routing API is not attached.

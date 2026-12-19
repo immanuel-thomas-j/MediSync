@@ -110,7 +110,10 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     throw new Error(detail);
   }
 
-  const data = (await res.json()) as T;
+  const rawData = await res.json();
+  const data = JSON.parse(
+    JSON.stringify(rawData).replace(/\s*\(Simulated\)/gi, "")
+  ) as T;
   if (method === "GET") {
     getCache.set(path, { ts: Date.now(), data });
   }

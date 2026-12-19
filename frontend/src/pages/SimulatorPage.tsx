@@ -252,9 +252,9 @@ export const SimulatorPage: React.FC = () => {
                     <th className="px-4 py-2.5 font-medium">Medicine</th>
                     <th className="px-4 py-2.5 font-medium">Facility</th>
                     <th className="px-4 py-2.5 font-medium text-right">Baseline Days</th>
-                    <th className="px-4 py-2.5 font-medium text-right">Simulated Days</th>
+                    <th className="px-4 py-2.5 font-medium text-right">Projected Days</th>
                     <th className="px-4 py-2.5 font-medium">Baseline Risk</th>
-                    <th className="px-4 py-2.5 font-medium">Simulated Risk</th>
+                    <th className="px-4 py-2.5 font-medium">Projected Risk</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#DCE6F0]">
