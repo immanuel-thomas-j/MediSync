@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { apiRequest } from "../lib/api";
+import { isMockDataMode } from "../lib/demoFallback";
 import { Skeleton } from "./Skeleton";
 import { CustomSelect } from "./CustomSelect";
 import { MarkdownAnswer } from "./MarkdownAnswer";
@@ -74,12 +75,38 @@ export const FloatingAssistantWidget: React.FC = () => {
       setSpeaking(false);
     }
     try {
+      if (isMockDataMode()) {
+        const edgeRes = await fetch("/api/edge/assistant", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: trimmed, language: settings.language }),
+        });
+        if (edgeRes.ok) {
+          const edgeData = (await edgeRes.json()) as AssistantResponse;
+          setResponse(edgeData);
+          return;
+        }
+      }
       const res = await apiRequest<AssistantResponse>("/assistant/query", {
         method: "POST",
         body: JSON.stringify({ question: trimmed, language: settings.language }),
       });
       setResponse(res);
     } catch (err) {
+      try {
+        const edgeRes = await fetch("/api/edge/assistant", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: trimmed, language: settings.language }),
+        });
+        if (edgeRes.ok) {
+          const edgeData = (await edgeRes.json()) as AssistantResponse;
+          setResponse(edgeData);
+          return;
+        }
+      } catch {
+        // ignore if edge worker is not running on local Vite port
+      }
       setError(err instanceof Error ? err.message : "Failed to fetch decision briefing.");
     } finally {
       setLoading(false);
