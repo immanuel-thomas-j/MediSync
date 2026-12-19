@@ -47,6 +47,25 @@ Cloudflare Workers AI · Gemini 3.5 · Network Intelligence Engine · Cascading 
 
 ---
 
+## Screenshots
+
+### Homepage & Judge Quick Access
+![Homepage Hero & Login](screenshots/01-homepage-hero.png)
+
+### Live Network Telemetry Preview
+![Live Telemetry Preview](screenshots/02-homepage-telemetry.png)
+
+### Platform Capabilities
+![Platform Capabilities](screenshots/03-homepage-capabilities.png)
+
+### Operations Command Centre (Authenticated)
+![Command Centre Dashboard](screenshots/04-command-centre.png)
+
+### Expiry & FEFO Intelligence
+![Expiry & FEFO Intelligence](screenshots/05-expiry-fefo.png)
+
+---
+
 ## The Problem
 
 Last-mile healthcare facilities frequently run out of essential medicines (antibiotics, ORS, insulin, oxytocin) even while nearby clinics or regional depots hold surplus or near-expiry stock. Without cross-facility visibility, demand forecasting, and safe redistribution workflows, hospitals suffer preventable stockouts alongside avoidable expiry wastage.
