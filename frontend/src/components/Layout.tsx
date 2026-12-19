@@ -360,10 +360,10 @@ export const Layout: React.FC = () => {
     <div className="flex flex-col h-full bg-white/95 backdrop-blur-xs border border-[#DCE6F0] lg:rounded-2xl shadow-[0_8px_28px_rgba(21,59,99,0.07)] overflow-hidden">
       <div className="px-4 py-3.5 border-b border-[#DCE6F0]">
         <Link
-          to="/"
+          to="/home"
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-3 group"
-          title="Go to Command Centre"
+          title="Go to Homepage"
         >
           <img
             src="/favicon.svg"
@@ -553,7 +553,7 @@ export const Layout: React.FC = () => {
             </button>
             <div>
               <div className="text-[11px] font-medium text-[#526B79] uppercase tracking-wider">
-                <Link to="/" className="hover:text-[#2878B5] transition-colors">
+                <Link to="/home" className="hover:text-[#2878B5] transition-colors">
                   MediSync
                 </Link>{" "}
                 / {currentTitle}
