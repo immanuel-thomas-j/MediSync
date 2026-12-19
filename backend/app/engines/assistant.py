@@ -233,7 +233,7 @@ async def answer_decision_query(
         + lang_instruction
     )
 
-    fallback_models = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b", "openai/gpt-oss-120b", "allam-2-7b"]
+    fallback_models = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b", "openai/gpt-oss-120b", "allam-2-7b", "gemini-3.5-flash-lite"]
     candidate_models: List[str] = []
     for m in [settings.llm_model, *fallback_models]:
         if m and m not in candidate_models:

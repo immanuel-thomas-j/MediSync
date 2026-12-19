@@ -234,6 +234,7 @@ export const Layout: React.FC = () => {
     };
   }, [a11yOpen]);
   const [unreadAlerts, setUnreadAlerts] = useState<number>(0);
+  const [alertsSeen, setAlertsSeen] = useState<boolean>(false);
   const [signingOut, setSigningOut] = useState(false);
   const [mockMode, setMockMode] = useState<boolean>(() => isMockDataMode());
 
@@ -323,6 +324,7 @@ export const Layout: React.FC = () => {
         "postgres_changes",
         { event: "*", schema: "public", table: "alerts" },
         () => {
+          setAlertsSeen(false);
           loadAlertCount();
         }
       )
@@ -682,12 +684,14 @@ export const Layout: React.FC = () => {
             </Link>
             <NavLink
               to="/predictions"
+              onClick={() => setAlertsSeen(true)}
               className="relative p-2 rounded-[10px] border border-[#DCE6F0] bg-white hover:bg-[#F4F7FB] text-[#153B63] transition-colors"
               aria-label="Active stockout and expiry alerts"
+              title={unreadAlerts > 0 ? `${unreadAlerts} active alerts — click to view` : "No active alerts"}
             >
               <Bell className="w-4 h-4" />
-              {unreadAlerts > 0 && (
-                <span className="absolute -top-1 -right-1 px-1.5 py-0.5 text-[10px] font-bold bg-[#B93838] text-white rounded-full leading-none">
+              {unreadAlerts > 0 && !alertsSeen && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-[#B93838] text-white rounded-full border-2 border-white leading-none">
                   {unreadAlerts}
                 </span>
               )}
